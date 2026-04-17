@@ -391,7 +391,7 @@ body {
 
 /* Tooltip annotation */
 .annotate .tooltip {
-  display: none;
+  display: block;
   position: absolute;
   bottom: calc(100% + 10px);
   left: 50%;
@@ -404,9 +404,18 @@ body {
   border-radius: 6px;
   width: 260px;
   z-index: 200;
-  pointer-events: none;
   box-shadow: 0 4px 16px rgba(0,0,0,0.3);
   white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+  pointer-events: none;
+}
+
+.annotate .tooltip.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .annotate .tooltip::after {
@@ -419,8 +428,13 @@ body {
   border-top-color: var(--genius-dark);
 }
 
-.annotate:hover .tooltip {
-  display: block;
+.annotate .tooltip a {
+  color: var(--genius-yellow);
+  text-decoration: underline;
+}
+
+.annotate .tooltip a:hover {
+  color: #fff;
 }
 
 /* Shouted lines */
