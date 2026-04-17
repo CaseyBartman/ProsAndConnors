@@ -370,12 +370,16 @@ body {
 }
 
 /* Annotatable words */
-.annotate {
+.annotate,
+.annotate-demo {
   background: var(--genius-annotation-bg);
   border-bottom: 2px solid #e6c800;
-  cursor: pointer;
   border-radius: 2px;
   padding: 0 1px;
+}
+
+.annotate {
+  cursor: pointer;
   position: relative;
   transition: background 0.15s;
   white-space: nowrap;
@@ -623,6 +627,14 @@ body {
 .site-footer a {
   color: var(--genius-yellow);
   text-decoration: none;
+}
+
+.site-footer .footer-honoree {
+  color: var(--genius-yellow);
+}
+
+.site-footer .footer-link-row {
+  margin-top: 10px;
 }
 
 /* ─── Verified badge ──────────────────────────────────────── */
